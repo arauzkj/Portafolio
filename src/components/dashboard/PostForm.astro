@@ -1,5 +1,6 @@
 ---
 import type { BlogPost } from '@lib/posts';
+import { renderMarkdown } from '@lib/markdown';
 
 interface Props {
   post?: BlogPost;
@@ -8,99 +9,226 @@ interface Props {
 
 const { post, lang } = Astro.props;
 const labels = lang === 'es'
-  ? { title: 'Nueva publicación', save: 'Guardar publicación', publishing: 'Guardando...', success: 'Publicación guardada.', error: 'No fue posible guardar la publicación.' }
-  : { title: 'New post', save: 'Save post', publishing: 'Saving...', success: 'Post saved.', error: 'Could not save the post.' };
+  ? {
+      title: 'Nueva publicación',
+      save: 'Guardar publicación',
+      publishing: 'Guardando…',
+      success: 'Publicación guardada.',
+      error: 'No fue posible guardar la publicación.',
+      preview: 'Vista previa',
+      untitled: 'Sin título',
+      tagsLabel: 'Etiquetas',
+      reading: 'min de lectura',
+      previewError: 'No se pudo actualizar la vista previa.',
+    }
+  : {
+      title: 'New post',
+      save: 'Save post',
+      publishing: 'Saving…',
+      success: 'Post saved.',
+      error: 'Could not save the post.',
+      preview: 'Live preview',
+      untitled: 'Untitled post',
+      tagsLabel: 'Tags',
+      reading: 'min read',
+      previewError: 'Could not update the preview.',
+    };
+
+const readingTime = (content: string) => {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  return words ? `${Math.max(1, Math.ceil(words / 200))} ${labels.reading}` : '';
+};
+
+const previewHtml = post ? await renderMarkdown(post.content) : '';
 ---
 
-<section class="dashboard-page" style="max-width: 62rem;">
+<section class="dashboard-page" style="max-width: 74rem;">
   <div class="mb-8">
     <a href={`/${lang}/dashboard/post/edit`} class="dashboard-eyebrow">← {lang === 'es' ? 'Todas las publicaciones' : 'All posts'}</a>
     <h1 class="dashboard-title">{post ? post.title : labels.title}</h1>
     <p class="dashboard-subtitle">{lang === 'es' ? 'Escribe en Markdown. Se verá igual que los artículos locales del blog.' : 'Write in Markdown. It will look like local blog articles.'}</p>
   </div>
 
-  <form id="post-form" data-post-id={post?.id} data-lang={lang} class="editor-card space-y-6">
-    <div class="editor-grid">
+  <form id="post-form" data-post-id={post?.id} data-lang={lang} class="editor-layout">
+    <div class="editor-card space-y-6">
+      <div class="editor-grid">
+        <label class="editor-field">
+          {lang === 'es' ? 'Título' : 'Title'}
+          <input name="title" required autocomplete="off" value={post?.title} />
+        </label>
+        <label class="editor-field">
+          Slug
+          <input name="slug" value={post?.slug} placeholder="mi-publicacion…" autocomplete="off" />
+        </label>
+      </div>
       <label class="editor-field">
-        {lang === 'es' ? 'Título' : 'Title'}
-        <input name="title" required value={post?.title} />
+        {lang === 'es' ? 'Descripción' : 'Description'}
+        <textarea name="description" required rows="3" autocomplete="off">{post?.description}</textarea>
       </label>
+      <div class="editor-grid">
+        <label class="editor-field">
+          {lang === 'es' ? 'Imagen de portada (URL)' : 'Cover image (URL)'}
+          <input name="coverImage" type="url" autocomplete="off" value={post?.coverImage ?? ''} />
+        </label>
+        <label class="editor-field">
+          {lang === 'es' ? 'Etiquetas (separadas por coma)' : 'Tags (comma-separated)'}
+          <input name="tags" value={post?.tags.join(', ')} autocomplete="off" />
+        </label>
+      </div>
       <label class="editor-field">
-        Slug
-        <input name="slug" value={post?.slug} placeholder="mi-publicacion" />
+        {lang === 'es' ? 'Contenido' : 'Content'}
+        <textarea name="content" required rows="16" class="editor-content">{post?.content}</textarea>
       </label>
+      <label class="editor-toggle">
+        <input name="published" type="checkbox" checked={post?.published ?? false} />
+        {lang === 'es' ? 'Publicar ahora' : 'Publish now'}
+      </label>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="submit" class="dashboard-button">{labels.save}</button>
+        <p id="post-form-message" class="text-sm text-muted-foreground" role="status" aria-live="polite"></p>
+      </div>
     </div>
-    <label class="editor-field">
-      {lang === 'es' ? 'Descripción' : 'Description'}
-      <textarea name="description" required rows="3">{post?.description}</textarea>
-    </label>
-    <div class="editor-grid">
-      <label class="editor-field">
-        {lang === 'es' ? 'Imagen de portada (URL)' : 'Cover image (URL)'}
-        <input name="coverImage" type="url" value={post?.coverImage ?? ''} />
-      </label>
-      <label class="editor-field">
-        {lang === 'es' ? 'Etiquetas (separadas por coma)' : 'Tags (comma-separated)'}
-        <input name="tags" value={post?.tags.join(', ')} />
-      </label>
-    </div>
-    <label class="editor-field">
-      {lang === 'es' ? 'Contenido' : 'Content'}
-      <textarea name="content" required rows="16" class="editor-content">{post?.content}</textarea>
-    </label>
-    <label class="editor-toggle">
-      <input name="published" type="checkbox" checked={post?.published ?? false} />
-      {lang === 'es' ? 'Publicar ahora' : 'Publish now'}
-    </label>
-    <div class="flex flex-wrap items-center gap-4">
-      <button type="submit" class="dashboard-button">{labels.save}</button>
-      <p id="post-form-message" class="text-sm text-muted-foreground" role="status"></p>
-    </div>
+
+    <aside class="editor-preview" aria-labelledby="preview-heading">
+      <div class="editor-preview__bar">
+        <h2 id="preview-heading" class="editor-preview__heading">{labels.preview}</h2>
+        <p id="preview-status" class="editor-preview__status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="editor-preview__paper" role="region" aria-labelledby="preview-heading" tabindex="0">
+        <header class="editor-preview__header">
+          <h3 id="preview-title" class="editor-preview__title">{post?.title || labels.untitled}</h3>
+          <p id="preview-description" class="editor-preview__description">{post?.description}</p>
+          <ul id="preview-tags" class="editor-preview__tags" aria-label={labels.tagsLabel}>
+            {post?.tags.map((tag) => <li>#{tag}</li>)}
+          </ul>
+          <p id="preview-meta" class="editor-preview__meta">{post ? readingTime(post.content) : ''}</p>
+        </header>
+        <div id="preview-content" class="blog-prose editor-preview__content" set:html={previewHtml}></div>
+      </div>
+    </aside>
   </form>
 </section>
 
-<script define:vars={{ labels }}>
-  const form = document.querySelector<HTMLFormElement>('#post-form');
-  const message = document.querySelector<HTMLParagraphElement>('#post-form-message');
+<script define:vars={{ labels }} data-astro-rerun>
+  // Inline scripts with define:vars are not transpiled, so this script is plain JS.
+  const form = document.querySelector('#post-form');
+  const message = document.querySelector('#post-form-message');
 
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const postId = form.dataset.postId;
-    const payload = {
-      title: data.get('title'),
-      slug: data.get('slug'),
-      description: data.get('description'),
-      coverImage: data.get('coverImage'),
-      tags: String(data.get('tags') ?? '').split(','),
-      content: data.get('content'),
-      locale: form.dataset.lang,
-      published: data.get('published') === 'on',
+  if (form && !form.dataset.previewReady) {
+    form.dataset.previewReady = 'true';
+
+    const titleInput = form.querySelector('input[name="title"]');
+    const descriptionInput = form.querySelector('textarea[name="description"]');
+    const tagsInput = form.querySelector('input[name="tags"]');
+    const contentInput = form.querySelector('textarea[name="content"]');
+
+    const previewTitle = document.querySelector('#preview-title');
+    const previewDescription = document.querySelector('#preview-description');
+    const previewTags = document.querySelector('#preview-tags');
+    const previewMeta = document.querySelector('#preview-meta');
+    const previewContent = document.querySelector('#preview-content');
+    const previewStatus = document.querySelector('#preview-status');
+
+    let previewTimer;
+    let activePreview;
+
+    const readingTime = (content) => {
+      const words = content.trim().split(/\s+/).filter(Boolean).length;
+      return words ? `${Math.max(1, Math.ceil(words / 200))} ${labels.reading}` : '';
     };
 
-    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (button) {
-      button.disabled = true;
-      button.textContent = labels.publishing;
-    }
+    const updateStaticPreview = () => {
+      if (previewTitle) previewTitle.textContent = titleInput?.value.trim() || labels.untitled;
+      if (previewDescription) previewDescription.textContent = descriptionInput?.value ?? '';
+      if (previewMeta) previewMeta.textContent = readingTime(contentInput?.value ?? '');
 
-    try {
-      const response = await fetch(postId ? `/api/posts/${postId}` : '/api/posts', {
-        method: postId ? 'PUT' : 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error);
-      if (message) message.textContent = labels.success;
-      if (!postId) window.location.assign(`/${form.dataset.lang}/dashboard/post/edit/${body.id}`);
-    } catch (error) {
-      if (message) message.textContent = error instanceof Error ? error.message : labels.error;
-    } finally {
-      if (button) {
-        button.disabled = false;
-        button.textContent = labels.save;
+      if (previewTags) {
+        const tags = (tagsInput?.value ?? '')
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean)
+          .map((tag) => {
+            const item = document.createElement('li');
+            item.textContent = `#${tag}`;
+            return item;
+          });
+        previewTags.replaceChildren(...tags);
       }
-    }
-  });
+    };
+
+    const renderContentPreview = async () => {
+      activePreview?.abort();
+      activePreview = new AbortController();
+
+      try {
+        const response = await fetch('/api/posts/preview', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ content: contentInput?.value ?? '' }),
+          signal: activePreview.signal,
+        });
+        if (!response.ok) throw new Error('Preview request failed');
+
+        const body = await response.json();
+        if (previewContent) previewContent.innerHTML = body.html ?? '';
+        if (previewStatus) previewStatus.textContent = '';
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+        if (previewStatus) previewStatus.textContent = labels.previewError;
+      }
+    };
+
+    const scheduleContentPreview = () => {
+      window.clearTimeout(previewTimer);
+      previewTimer = window.setTimeout(() => {
+        void renderContentPreview();
+      }, 250);
+    };
+
+    form.addEventListener('input', (event) => {
+      updateStaticPreview();
+      if (event.target?.name === 'content') scheduleContentPreview();
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const postId = form.dataset.postId;
+      const payload = {
+        title: data.get('title'),
+        slug: data.get('slug'),
+        description: data.get('description'),
+        coverImage: data.get('coverImage'),
+        tags: String(data.get('tags') ?? '').split(','),
+        content: data.get('content'),
+        locale: form.dataset.lang,
+        published: data.get('published') === 'on',
+      };
+
+      const button = form.querySelector('button[type="submit"]');
+      if (button) {
+        button.disabled = true;
+        button.textContent = labels.publishing;
+      }
+
+      try {
+        const response = await fetch(postId ? `/api/posts/${postId}` : '/api/posts', {
+          method: postId ? 'PUT' : 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error);
+        if (message) message.textContent = labels.success;
+        if (!postId) window.location.assign(`/${form.dataset.lang}/dashboard/post/edit/${body.id}`);
+      } catch (error) {
+        if (message) message.textContent = error instanceof Error ? error.message : labels.error;
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = labels.save;
+        }
+      }
+    });
+  }
 </script>

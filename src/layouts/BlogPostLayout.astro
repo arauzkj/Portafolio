@@ -34,7 +34,7 @@ const blogIndexHref = `/${lang}/blog`;
           <span aria-hidden="true">·</span><span>{readingTime} {labels.reading}</span>
         </div>
       </header>
-      {post.coverImage && <figure class="blog-post__cover"><img src={post.coverImage} alt={post.title} /></figure>}
+      {post.coverImage && <figure class="blog-post__cover"><img src={post.coverImage} alt={post.title} width="1200" height="630" loading="lazy" decoding="async" /></figure>}
       <div class="blog-prose"><slot /></div>
       <footer class="blog-post__footer"><a href={blogIndexHref} class="blog-post__back"><span aria-hidden="true">←</span>{labels.back}</a></footer>
     </article>

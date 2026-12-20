@@ -24,14 +24,15 @@ export const prerender = false;
 <Layout
   title={`${t("dashboard.title")} | ${t("site.title")}`}
   description={t("dashboard.description")}
+  instantTransitions
 >
-  <ClientRouter />
+  <ClientRouter fallback="swap" />
 
   <div class="dashboard-shell">
     <div class="dashboard-glow dashboard-glow--one"></div>
     <div class="dashboard-glow dashboard-glow--two"></div>
     <Sidebar user={user} />
-    <main class="dashboard-main" transition:animate="fade">
+    <main class="dashboard-main">
       <slot />
     </main>
   </div>

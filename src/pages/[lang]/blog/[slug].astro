@@ -17,7 +17,7 @@ if (!markdownPost && !databasePost) return Astro.redirect(`/${lang}/blog`);
 const Content = markdownPost ? (await render(markdownPost)).Content : null;
 const post = markdownPost ?? databasePost!;
 
-// Adaptamos los datos al formato que espera BlogPost.astro
+// Adapt post data to the shape expected by BlogPostLayout.astro.
 const postData = {
   id:          markdownPost ? 0 : databasePost!.id,
   slug:        markdownPost ? markdownPost.id.slice(`${lang}/`.length) : databasePost!.slug,

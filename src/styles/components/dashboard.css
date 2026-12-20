@@ -83,10 +83,16 @@
   color: var(--muted-foreground);
   font-size: 0.88rem;
   font-weight: 600;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     color 0.18s ease,
     background 0.18s ease,
     transform 0.18s ease;
+}
+.dashboard-nav__link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .dashboard-nav__link:hover {
   color: var(--foreground);
@@ -149,6 +155,11 @@
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+.dashboard-eyebrow:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 .dashboard-title {
   margin: 0.55rem 0 0;
@@ -313,6 +324,10 @@
   transform: translateY(-2px);
   box-shadow: 0 16px 30px rgba(100, 255, 218, 0.24);
 }
+.dashboard-button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
 .dashboard-button--outline {
   border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
   background: transparent;
@@ -372,6 +387,12 @@
   font-family: ui-monospace, monospace;
   font-size: 0.7rem;
 }
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 1.5rem;
+}
 .editor-card {
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -400,6 +421,8 @@
   padding: 0.72rem 0.8rem;
   color: var(--foreground);
   font: inherit;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease;
@@ -408,11 +431,12 @@
   resize: vertical;
   line-height: 1.55;
 }
-.editor-field input:focus,
-.editor-field textarea:focus {
+.editor-field input:focus-visible,
+.editor-field textarea:focus-visible {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.1);
-  outline: none;
+  outline: 2px solid color-mix(in srgb, var(--primary) 70%, transparent);
+  outline-offset: 2px;
 }
 .editor-content {
   min-height: 22rem;
@@ -428,6 +452,97 @@
 }
 .editor-toggle input {
   accent-color: var(--primary);
+}
+.editor-preview {
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+}
+.editor-preview__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.editor-preview__heading {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.editor-preview__status {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+.editor-preview__paper {
+  max-height: calc(100vh - 9rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: rgba(7, 20, 38, 0.72);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: 0 20px 60px rgba(2, 10, 24, 0.25);
+}
+.editor-preview__paper:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.editor-preview__header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+}
+.editor-preview__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.editor-preview__description {
+  margin: 0.75rem 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.editor-preview__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  color: var(--primary);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  list-style: none;
+}
+.editor-preview__meta {
+  margin: 0.9rem 0 0;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+}
+.editor-preview__content {
+  max-width: none;
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+@media (max-width: 1080px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+  .editor-preview {
+    position: static;
+  }
+  .editor-preview__paper {
+    max-height: none;
+  }
 }
 @media (max-width: 760px) {
   .dashboard-sidebar {

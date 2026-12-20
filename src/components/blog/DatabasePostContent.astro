@@ -1,13 +1,12 @@
 ---
-import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
+import { renderMarkdown } from '@lib/markdown';
 
 interface Props {
   content: string;
 }
 
 const { content } = Astro.props;
-const renderer = await createSatteriMarkdownProcessor({ syntaxHighlight: false });
-const { code } = await renderer.render(content);
+const html = await renderMarkdown(content);
 ---
 
-<Fragment set:html={code} />
+<Fragment set:html={html} />

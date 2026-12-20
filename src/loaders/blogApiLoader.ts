@@ -59,7 +59,7 @@ export function blogApiLoader(options: BlogApiLoaderOptions = {}): Loader {
             createdAt: post.createdAt ?? undefined,
             updatedAt: post.updatedAt ?? undefined,
           },
-          // Astro procesa markdown en body igual que los .md locales.
+          // Astro processes the markdown body the same way as local .md files.
           body: post.content,
           rendered: undefined,
         });
