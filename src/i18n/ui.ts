@@ -15,6 +15,7 @@ export const ui = {
     "nav.projects": "Proyectos",
     "nav.contact": "Contacto",
     "nav.cv": "Currículum",
+    "nav.openMenu": "Abrir menú",
     "nav.closeMenu": "Cerrar menú",
     "nav.blog": "Blog",
     // SEO
@@ -172,6 +173,7 @@ export const ui = {
     "nav.projects": "Projects",
     "nav.contact": "Contact",
     "nav.cv": "Curriculum",
+    "nav.openMenu": "Open menu",
     "nav.closeMenu": "Close menu",
     "nav.blog": "Blog",
     // SEO
@@ -183,7 +185,7 @@ export const ui = {
     "hero.title": "I build digital experiences",
     "hero.description":
       "I'm a full stack developer, I have knowledge of backend and frontend, fortunately to my knowledge and experience, I can develop custom products according to the client's needs. Currently I focus on building accessible, user-centered products and digital experiences",
-    "hero.company": "Global Busines System (GBSYS)",
+    "hero.company": "Global Business System (GBSYS)",
     "hero.projects": "View my projects",
     "hero.contact": "Contact me",
     "hero.scroll": "scroll",
@@ -209,7 +211,7 @@ export const ui = {
       "when I was a kid I had an affinity for technology, it grew as I grew and eventually led me to the choice of my professional career, systems engineering, where I started programming all kinds of projects, this starting in 2020 with the beginnings of my career, since then I have obtained knowledge in different areas of software development, from web application development, to mobile application development, passing through API development and databases.",
     "about.paragraph2":
       "Fast-forward to today, I have had the privilege of working at",
-    "about.company1": "Global Busines System (GBSYS)",
+    "about.company1": "Global Business System (GBSYS)",
     "about.paragraph2Rest":
       "My main focus these days is building accessible, inclusive products and digital experiences for a variety of clients.",
     "about.techTitle":

@@ -24,6 +24,12 @@ const lang = getLangFromUrl(Astro.url);
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
 	<SEO
       title={title}
       description={description}
@@ -60,23 +66,20 @@ const lang = getLangFromUrl(Astro.url);
 
     const updateScrollState = () => {
       scrollFrame = 0;
+      const scrolled = window.scrollY > 24;
 
-      header?.classList.toggle(
-        "bg-background/95",
-        window.scrollY > 50,
-      );
-      header?.classList.toggle("backdrop-blur-xs", window.scrollY > 50);
-      header?.classList.toggle("border-b", window.scrollY > 50);
-      header?.classList.toggle("border-border", window.scrollY > 50);
-      header?.classList.toggle("shadow-sm", window.scrollY > 50);
-      header?.classList.toggle("bg-black/50", window.scrollY > 50);
+      header?.classList.toggle("bg-background/88", scrolled);
+      header?.classList.toggle("backdrop-blur-xl", scrolled);
+      header?.classList.toggle("border-border/50", scrolled);
+      header?.classList.toggle("shadow-[0_10px_30px_rgba(2,10,24,0.25)]", scrolled);
+      header?.classList.toggle("border-transparent", !scrolled);
 
       let current = "";
       sections.forEach((section) => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          if (rect.top <= 150 && rect.bottom >= 150) current = section;
+          if (rect.top <= 160 && rect.bottom >= 160) current = section;
         }
       });
 

@@ -29,14 +29,17 @@ const techIcons = {
   Git: "devicon:git",
 };
 
+// Some brand icons lose legibility when forced to white on a dark background.
+const naturalIcons = new Set(["TypeScript", "JavaScript", "Next.js"]);
+
 const featuredProjects = [
   {
     title: t("projects.featured.1.title"),
     description: t("projects.featured.1.description"),
-    image: "https://arauzdev.netlify.app/preview.webp",
+    image: "https://arauzkj.dev/preview.webp",
     technologies: ["Astro", "TypeScript", "Tailwind CSS", "JavaScript"],
     github: "https://github.com/arauzkj/Portafolio",
-    external: "https://arauzdev.netlify.app/",
+    external: "https://arauz.dev/",
   },
   {
     title: t("projects.pending.1.title"),
@@ -109,10 +112,10 @@ const pendingProjects = [
   {
     title: t("projects.pending.2.title"),
     description: t("projects.pending.2.description"),
-    image: "https://arauzdev.netlify.app/preview.webp",
+    image: "https://arauzkj.dev/preview.webp",
     technologies: ["Astro", "TypeScript", "Tailwind CSS", "JavaScript"],
-    github: "arauzkj/Portafolio",
-    external: "https://arauzdev.netlify.app/",
+    github: "https://github.com/arauzkj/Portafolio",
+    external: "https://arauz.dev/",
   },
 ];
 ---
@@ -185,9 +188,9 @@ const pendingProjects = [
                   const icon = techIcons[tech as keyof typeof techIcons];
 
                   return (
-                    <li class="flex items-center gap-2">
-                      {icon && <Icon name={icon} class="w-4 h-4" />}
-                      {tech}
+                    <li class="flex items-center gap-2 text-muted-foreground">
+                      {icon && <Icon name={icon} class={`h-4 w-4 shrink-0 opacity-90 ${naturalIcons.has(tech) ? '' : 'brightness-0 invert'}`} aria-hidden="true" />}
+                      <span class="font-mono text-xs">{tech}</span>
                     </li>
                   );
                 })}
@@ -272,9 +275,15 @@ const pendingProjects = [
             </p>
 
             <ul class="flex flex-wrap gap-2 mb-4">
-              {project.technologies.map((tech) => (
-                <li class="font-mono text-xs text-muted-foreground">{tech}</li>
-              ))}
+              {project.technologies.map((tech) => {
+                const icon = techIcons[tech as keyof typeof techIcons];
+                return (
+                  <li class="flex items-center gap-2 text-muted-foreground">
+                    {icon && <Icon name={icon} class={`h-3.5 w-3.5 shrink-0 opacity-90 ${naturalIcons.has(tech) ? '' : 'brightness-0 invert'}`} aria-hidden="true" />}
+                    <span class="font-mono text-xs">{tech}</span>
+                  </li>
+                );
+              })}
             </ul>
 
             <div class="flex items-center gap-3">

@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website showcasing my skills, projects, and experience as a Software Engineer and FullStack Developer. Built with Astro, TypeScript, and Tailwind CSS.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-blue)](https://arauzdev.netlify.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Site-blue)](arauzkj.dev)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
 ## 🚀 Technologies Used
@@ -270,9 +270,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 Feel free to reach out to me through any of these channels:
 
 - 📧 **Email:** [kjarj14@gmail.com](mailto:kjarj14@gmail.com)
-- 💼 **LinkedIn:** [Connect with me](https://www.linkedin.com/in/kevin-arauz-jimenez/)
-- 🐱 **GitHub:** [kjarj54](https://github.com/kjarj54)
-- 🌐 **Portfolio:** [arauzdev.netlify.app](https://arauzdev.netlify.app)
+- 💼 **LinkedIn:** [Connect with me](https://www.linkedin.com/in/arauzkj/)
+- 🐱 **GitHub:** [arauzkj](https://github.com/arauzkj)
+- 🌐 **Portfolio:** [arauzkj.dev](arauzkj.dev)
 
 ---
 
