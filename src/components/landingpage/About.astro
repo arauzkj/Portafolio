@@ -1,14 +1,37 @@
 ---
 import { getLangFromUrl, useTranslations } from '@i18n/utils';
-import portrait from './public/yo.webp';
+import { Icon } from 'astro-icon/components';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
+const techIcons: Record<string, string> = {
+  Java: 'devicon:java',
+  TypeScript: 'devicon:typescript',
+  JavaScript: 'devicon:javascript',
+  Python: 'devicon:python',
+  'C++/C': 'devicon:cplusplus',
+  React: 'devicon:react',
+  Astro: 'devicon:astro',
+  'Next.js': 'devicon:nextjs',
+  'Tailwind CSS': 'devicon:tailwindcss',
+  SpringBoot: 'devicon:spring',
+  Express: 'devicon:express',
+  NestJS: 'devicon:nestjs',
+  FastAPI: 'devicon:fastapi',
+  PostgreSQL: 'devicon:postgresql',
+  MySQL: 'devicon:mysql',
+  SQLite: 'devicon:sqlite',
+  Oracle: 'devicon:oracle',
+};
+
+// Some brand icons lose legibility when forced to white on a dark background.
+const naturalIcons = new Set(['TypeScript', 'JavaScript', 'Next.js']);
+
 const technologyGroups = [
   {
     title: t('about.techGroup.languages'),
-    items: ['Java','TypeScript', 'JavaScript', 'Python', 'C++/C'],
+    items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'C++/C'],
   },
   {
     title: t('about.techGroup.frontend'),
@@ -16,7 +39,7 @@ const technologyGroups = [
   },
   {
     title: t('about.techGroup.backend'),
-    items: ['SpringBoot','Express', 'NestJS', 'FastAPI'],
+    items: ['SpringBoot', 'Express', 'NestJS', 'FastAPI'],
   },
   {
     title: t('about.techGroup.databases'),
@@ -39,7 +62,7 @@ const technologyGroups = [
         <p class="text-muted-foreground leading-relaxed text-base md:text-lg">
           {t('about.paragraph1')} <span class="text-foreground font-medium">{t('about.paragraph1Name')}</span> {t('about.paragraph1Rest')}
         </p>
-        
+
         <p class="text-muted-foreground leading-relaxed">
           {t('about.paragraph2')}
           <a href="#experience" class="text-primary hover:underline underline-offset-4 decoration-primary/50">{t('about.company1')}</a>.
@@ -57,8 +80,16 @@ const technologyGroups = [
                 <h3 class="text-sm font-semibold text-foreground mb-3 tracking-wide">{group.title}</h3>
                 <ul class="space-y-2.5">
                   {group.items.map((item) => (
-                    <li class="flex items-center gap-2.5 text-sm text-muted-foreground">
-                      <span class="text-primary text-xs">&#9655;</span>
+                    <li class="flex items-center gap-3 text-sm text-muted-foreground">
+                      {techIcons[item] ? (
+                        <Icon
+                          name={techIcons[item]}
+                          class={`h-4 w-4 shrink-0 opacity-90 ${naturalIcons.has(item) ? '' : 'brightness-0 invert'}`}
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <span class="text-primary text-xs">&#9655;</span>
+                      )}
                       <span class="font-mono text-[13px]">{item}</span>
                     </li>
                   ))}
@@ -75,7 +106,7 @@ const technologyGroups = [
           <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(100,255,218,0.12),transparent_45%,rgba(100,255,218,0.06))] pointer-events-none"></div>
           <div class="relative overflow-hidden rounded-xl">
             <img
-              src={portrait.src}
+              src="https://i.ibb.co/MxpX66F0/Yo.jpg"
               alt="Kevin Arauz"
               width="480"
               height="640"

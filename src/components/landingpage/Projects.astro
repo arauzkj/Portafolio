@@ -9,10 +9,10 @@ const featuredProjects = [
   {
     title: t('projects.featured.1.title'),
     description: t('projects.featured.1.description'),
-    image: 'https://i.ibb.co/Y768tb7C/Portafolio.png',
+    image: 'https://arauzkj.dev/preview.webp',
     technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'JavaScript'],
     github: 'https://github.com/arauzkj/Portafolio',
-    external: 'https://arauzdev.netlify.app/',
+    external: 'https://arauz.dev/',
   },
   {
     title: t('projects.featured.2.title'),
@@ -107,7 +107,7 @@ const otherProjects = [
             }`}
             aria-label={project.title}
           >
-            <div class="relative aspect-[16/10] overflow-hidden">
+            <div class="relative aspect-16/10 overflow-hidden">
               <div class="absolute inset-0 bg-primary/10 mix-blend-screen opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
               <img
                 src={project.image}
