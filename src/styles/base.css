@@ -8,11 +8,24 @@
 /* Smooth scroll & Body defaults */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* Focus visible for accessibility */
@@ -41,8 +54,52 @@ body {
 
 /* Experience list bullet styling */
 .experience-list li::before {
-  content: "▹";
+  content: "\25B9";
   color: var(--primary);
   margin-right: 0.75rem;
   font-size: 0.75rem;
 }
+
+/* Shared section styling */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--primary) 70%, transparent);
+}
+
+.surface-panel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 82%, transparent),
+    color-mix(in srgb, var(--card) 62%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  box-shadow: 0 16px 40px rgba(2, 10, 24, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.section-heading {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.text-balance { text-wrap: balance; }
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--primary) 35%, transparent), transparent);
+}
+
