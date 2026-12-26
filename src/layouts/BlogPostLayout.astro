@@ -6,10 +6,7 @@ import Layout from '@layouts/Layout.astro';
 import type { AlternateLink } from '@components/SEO.astro';
 import { getLangFromUrl } from '@i18n/utils';
 
-type BlogLayoutPost = { slug: string; title: string; description: string; coverImage?: string | null; tags?: string[]; publishedAt?: Date | null; updatedAt?: Date | null; content?: string; };
-interface Props { post: BlogLayoutPost; alternateLinks?: AlternateLink[]; }
-
-const { post, alternateLinks } = Astro.props;
+const { post, alternateLinks } = Astro.props as BlogPostLayoutProps;
 const lang = getLangFromUrl(Astro.url);
 const locale = lang === 'en' ? 'en-US' : 'es-ES';
 const labels = lang === 'en'

@@ -1,13 +1,7 @@
 ---
-import type { BlogPost } from '@lib/posts';
 import { renderMarkdown } from '@lib/markdown';
 
-interface Props {
-  post?: BlogPost;
-  lang: 'es' | 'en';
-}
-
-const { post, lang } = Astro.props;
+const { post, lang } = Astro.props as PostFormProps;
 const labels = lang === 'es'
   ? {
       title: 'Nueva publicación',

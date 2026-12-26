@@ -4,19 +4,6 @@ import GradientBackground from "@components/shared/GradientBackground.astro";
 import { getLangFromUrl, useTranslations } from '@i18n/utils';
 import "../styles/global.css";
 
-interface Props {
-  title: string;
-  description: string;
-  image?: string;
-  type?: "website" | "article";
-  publishedDate?: string;
-  updatedDate?: string;
-  alternateLinks?: AlternateLink[];
-  noindex?: boolean;
-  jsonLd?: Record<string, unknown>;
-  instantTransitions?: boolean;
-}
-
 const {
   title,
   description,
@@ -28,7 +15,7 @@ const {
   noindex = false,
   jsonLd,
   instantTransitions = false,
-} = Astro.props;
+} = Astro.props as LayoutProps;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

@@ -2,13 +2,7 @@
 import { Icon } from "astro-icon/components";
 import { getLangFromUrl, useTranslatedPath } from "@i18n/utils";
 
-interface Props {
-  label: string;
-  class?: string;
-  iconOnly?: boolean;
-}
-
-const { label, class: className = "", iconOnly = false } = Astro.props;
+const { label, class: className = "", iconOnly = false } = Astro.props as SignOutButtonProps;
 const redirectTo = useTranslatedPath(getLangFromUrl(Astro.url))("/login");
 ---
 

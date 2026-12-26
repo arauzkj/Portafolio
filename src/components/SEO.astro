@@ -7,19 +7,6 @@ export interface AlternateLink {
   href: string;
 }
 
-interface Props {
-  title: string;
-  description: string;
-  image?: string;
-  canonicalURL?: string;
-  type?: 'website' | 'article';
-  publishedDate?: string;
-  updatedDate?: string;
-  author?: string;
-  alternateLinks?: AlternateLink[];
-  noindex?: boolean;
-  jsonLd?: Record<string, unknown>;
-}
 
 const {
   title,
@@ -33,7 +20,7 @@ const {
   alternateLinks,
   noindex = false,
   jsonLd,
-} = Astro.props;
+} = Astro.props as SeoProps;
 
 const siteName = 'Kevin Arauz';
 const fullTitle = `${title} | ${siteName}`;

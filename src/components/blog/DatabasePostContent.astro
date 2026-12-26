@@ -1,11 +1,7 @@
 ---
 import { renderMarkdown } from '@lib/markdown';
 
-interface Props {
-  content: string;
-}
-
-const { content } = Astro.props;
+const { content } = Astro.props as DatabasePostContentProps;
 const html = await renderMarkdown(content);
 ---
 

@@ -12,14 +12,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-interface Props {
-  user?: {
-    name?: string | null;
-    email?: string | null;
-  } | null;
-}
-
-const { user } = Astro.props;
+const { user } = Astro.props as SidebarProps;
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const dashboardRoot = translatePath('/dashboard').replace(/\/+$/, '');

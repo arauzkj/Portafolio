@@ -1,16 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from "@i18n/utils";
 
-interface Props {
-  id: string;
-  label: string;
-  type: "email" | "password" | "text";
-  placeholder: string;
-  required?: boolean;
-  delay?: string;
-  autocomplete?: string;
-}
-
 const {
   id,
   label,
@@ -19,7 +9,7 @@ const {
   required = true,
   delay = "200ms",
   autocomplete,
-} = Astro.props;
+} = Astro.props as InputProps;
 
 const t = useTranslations(getLangFromUrl(Astro.url));
 const autocompleteValue = autocomplete

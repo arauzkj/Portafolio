@@ -2,32 +2,6 @@ import { and, desc, eq, type SQL } from 'drizzle-orm';
 import { db } from '@db/index';
 import { postTags, posts, tags } from '@db/schema';
 
-export type BlogPost = {
-  id: number;
-  slug: string;
-  locale: 'es' | 'en';
-  title: string;
-  description: string;
-  content: string;
-  coverImage: string | null;
-  tags: string[];
-  published: boolean;
-  publishedAt: Date | null;
-  createdAt: Date | null;
-  updatedAt: Date | null;
-};
-
-type PostInput = {
-  title: string;
-  description: string;
-  content: string;
-  slug: string;
-  coverImage?: string | null;
-  tags: string[];
-  locale: 'es' | 'en';
-  published: boolean;
-};
-
 const normalizeSlug = (value: string) =>
   value
     .normalize('NFD')

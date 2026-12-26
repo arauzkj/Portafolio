@@ -10,7 +10,7 @@ export const posts = sqliteTable(
       .references(() => user.id, { onDelete: "cascade" }),
     slug: text("slug").notNull().unique(),
     locale: text("locale", { enum: ["en", "es"] }).notNull(),
-    translationGroupId: text("translation_group_id").notNull(), // uuid compartido entre traducciones
+    translationGroupId: text("translation_group_id").notNull(), // Shared UUID across translations
     title: text("title").notNull(),
     description: text("description").notNull(),
     content: text("content").notNull(),
@@ -187,7 +187,6 @@ export const postRelations = relations(posts, ({ one, many }) => ({
 
   tags: many(postTags),
 }));
-
 export const categoryRelations = relations(categories, ({ many }) => ({
   posts: many(posts),
 }));
