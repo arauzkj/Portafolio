@@ -6,6 +6,7 @@ import {
 } from "@i18n/utils";
 
 import { Icon } from "astro-icon/components";
+import SignOutButton from "@components/dashboard/SignOutButton.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -101,6 +102,11 @@ const userInitial = userName.trim().charAt(0).toUpperCase() || "A";
         <p>{userName}</p>
         <span>{userEmail}</span>
       </div>
+      <SignOutButton
+        label={lang === 'es' ? 'Cerrar sesión' : 'Sign out'}
+        class="dashboard-profile__signout"
+        iconOnly
+      />
     </div>
   </div>
 </aside>
