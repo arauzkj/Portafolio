@@ -1,12 +1,13 @@
 ---
 import DashboardLayout from "@layouts/DashboardLayout.astro";
+import SignOutButton from "@components/dashboard/SignOutButton.astro";
 import { getLangFromUrl } from '@i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const user = Astro.locals.user!;
 ---
 
-<DashboardLayout title="Dashboard" description="Panel principal">
+<DashboardLayout>
   <section class="dashboard-page" style="max-width: 54rem;">
     <p class="dashboard-eyebrow">CMS / Settings</p>
     <h1 class="dashboard-title">{lang === 'es' ? 'Configuración' : 'Settings'}</h1>
@@ -22,6 +23,21 @@ const user = Astro.locals.user!;
       </div>
       <div class="mt-6 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
         {lang === 'es' ? 'Los ajustes de contenido se gestionan desde el editor: idioma, estado de publicación, imagen de portada y etiquetas.' : 'Content settings are managed in the editor: language, publication status, cover image, and tags.'}
+      </div>
+    </div>
+
+    <div class="dashboard-panel mt-6 p-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-semibold text-foreground">{lang === 'es' ? 'Cerrar sesión' : 'Sign out'}</h2>
+          <p class="mt-1 text-sm text-muted-foreground">
+            {lang === 'es' ? 'Finaliza tu sesión actual en este dispositivo.' : 'End your current session on this device.'}
+          </p>
+        </div>
+        <SignOutButton
+          label={lang === 'es' ? 'Cerrar sesión' : 'Sign out'}
+          class="dashboard-button dashboard-button--danger"
+        />
       </div>
     </div>
   </section>

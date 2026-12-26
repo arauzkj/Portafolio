@@ -1,10 +1,6 @@
 ---
-interface Props {
-  text: string;
-  loadingText?: string;
-}
 
-const { text, loadingText = 'Cargando...' } = Astro.props;
+const { text, loadingText = 'Cargando…' } = Astro.props as ButtonProps;
 ---
 
 <button 

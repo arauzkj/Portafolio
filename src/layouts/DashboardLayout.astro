@@ -8,6 +8,7 @@ import {
 import Layout from "@layouts/Layout.astro";
 import { ClientRouter } from "astro:transitions";
 
+const { title, description } = Astro.props as DashboardLayoutProps;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
@@ -22,16 +23,18 @@ export const prerender = false;
 ---
 
 <Layout
-  title={`${t("dashboard.title")} | ${t("site.title")}`}
-  description={t("dashboard.description")}
+  title={title ?? t("dashboard.title")}
+  description={description ?? t("dashboard.description")}
+  noindex
+  instantTransitions
 >
-  <ClientRouter />
+  <ClientRouter fallback="swap" />
 
   <div class="dashboard-shell">
     <div class="dashboard-glow dashboard-glow--one"></div>
     <div class="dashboard-glow dashboard-glow--two"></div>
     <Sidebar user={user} />
-    <main class="dashboard-main" transition:animate="fade">
+    <main class="dashboard-main">
       <slot />
     </main>
   </div>

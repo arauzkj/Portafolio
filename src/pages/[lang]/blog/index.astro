@@ -11,7 +11,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-const locale = lang === 'en' ? 'en-US' : 'es-CR';
+const locale = lang === 'en' ? 'en-US' : 'es-ES';
 
 const markdownPosts = await getCollection('blog', ({ data }) => !data.draft);
 const databasePosts = await getPublishedPosts(lang);
@@ -45,7 +45,7 @@ const formatDate = (date?: Date | null) =>
     : '';
 ---
 
-<Layout title={`${t('nav.blog')} | ${t('site.title')}`} description={t('site.description')}>
+<Layout title={`${t('nav.blog')} | ${t('site.title')}`} description={t('blog.metaDescription')}>
   <Header />
   <SocialSideBar />
 

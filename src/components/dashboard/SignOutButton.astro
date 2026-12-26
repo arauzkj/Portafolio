@@ -1,0 +1,47 @@
+---
+import { Icon } from "astro-icon/components";
+import { getLangFromUrl, useTranslatedPath } from "@i18n/utils";
+
+const { label, class: className = "", iconOnly = false } = Astro.props as SignOutButtonProps;
+const redirectTo = useTranslatedPath(getLangFromUrl(Astro.url))("/login");
+---
+
+<button
+  type="button"
+  class:list={["sign-out-button", className]}
+  data-sign-out
+  data-redirect={redirectTo}
+  aria-label={iconOnly ? label : undefined}
+  title={iconOnly ? label : undefined}
+>
+  <Icon name="mdi:logout" class="h-4 w-4" aria-hidden="true" />
+  <span class:list={[iconOnly && "sr-only"]}>{label}</span>
+</button>
+
+<script>
+  import { signOut } from "@lib/auth-client";
+
+  // Delegated handler so it keeps working after Astro client-side navigations.
+  document.addEventListener("click", async (event) => {
+    const target = event.target as Element | null;
+    const button = target?.closest<HTMLButtonElement>("[data-sign-out]");
+    if (!button || button.disabled) return;
+
+    button.disabled = true;
+    try {
+      const { error } = await signOut();
+      if (error) {
+        console.error("Error during sign-out:", error);
+        button.disabled = false;
+        return;
+      }
+    } catch (error) {
+      console.error("Error during sign-out:", error);
+      button.disabled = false;
+      return;
+    }
+
+    // Full navigation clears the client router cache and cached session state.
+    window.location.assign(button.dataset.redirect || "/");
+  });
+</script>

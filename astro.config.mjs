@@ -1,8 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import sitemap from '@astrojs/sitemap';
-
 import tailwindcss from "@tailwindcss/vite";
 
 import icon from 'astro-icon';
@@ -13,12 +11,8 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://arauzkj.dev',
 
-  integrations: [sitemap(
-    {i18n: {
-      defaultLocale: 'es',
-      locales: { es: 'es-ES', en: 'en-US' },
-    }},
-  ), icon()],
+  // Sitemap is served dynamically by src/pages/sitemap.xml.ts so published posts are included.
+  integrations: [icon()],
 
   output: 'server',
 

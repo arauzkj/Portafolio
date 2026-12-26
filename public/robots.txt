@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /*/login
+Disallow: /*/dashboard
 
-Sitemap: https://arauzkj.dev/sitemap-index.xml
+Sitemap: https://arauzkj.dev/sitemap.xml

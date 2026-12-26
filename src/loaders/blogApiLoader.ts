@@ -1,22 +1,5 @@
 import type { Loader } from 'astro/loaders';
 
-type ApiBlogPost = {
-  slug: string;
-  title: string;
-  description: string;
-  content: string;
-  publishedAt: string | number | Date;
-  coverImage?: string | null;
-  tags?: string[];
-  draft?: boolean;
-  createdAt?: string | number | Date | null;
-  updatedAt?: string | number | Date | null;
-};
-
-type BlogApiLoaderOptions = {
-  endpoint?: string;
-};
-
 export function blogApiLoader(options: BlogApiLoaderOptions = {}): Loader {
   return {
     name: 'blog-api-loader',
@@ -59,7 +42,7 @@ export function blogApiLoader(options: BlogApiLoaderOptions = {}): Loader {
             createdAt: post.createdAt ?? undefined,
             updatedAt: post.updatedAt ?? undefined,
           },
-          // Astro procesa markdown en body igual que los .md locales.
+          // Astro processes the markdown body the same way as local .md files.
           body: post.content,
           rendered: undefined,
         });

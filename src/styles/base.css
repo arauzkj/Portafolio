@@ -5,8 +5,9 @@
   }
 }
 
-/* Smooth scroll & Body defaults */
+/* Smooth scroll and body defaults */
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
 }
@@ -26,6 +27,37 @@ h4,
 .font-display {
   font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em;
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Keyboard-only skip link to the main content */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--background);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Prevent background scroll chaining in the mobile menu overlay */
+#mobile-menu {
+  overscroll-behavior: contain;
 }
 
 /* Focus visible for accessibility */

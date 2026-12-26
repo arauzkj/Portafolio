@@ -1,7 +1,5 @@
 ---
-// src/pages/index.astro
-// Redirige a /es/ (idioma por defecto, si showDefaultLang = true)
-// o sirve la página directamente si showDefaultLang = false
+// Fallback redirect to the default locale; the middleware handles Accept-Language first.
 return Astro.redirect('/es/', 301);
 ---
 

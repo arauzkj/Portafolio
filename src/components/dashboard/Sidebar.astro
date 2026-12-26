@@ -6,19 +6,22 @@ import {
 } from "@i18n/utils";
 
 import { Icon } from "astro-icon/components";
+import SignOutButton from "@components/dashboard/SignOutButton.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-interface Props {
-  user?: {
-    name?: string | null;
-    email?: string | null;
-  } | null;
-}
+const { user } = Astro.props as SidebarProps;
 
-const { user } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const dashboardRoot = translatePath('/dashboard').replace(/\/+$/, '');
+
+const isItemActive = (href: string) => {
+  const itemPath = href.replace(/\/+$/, '') || '/';
+  if (itemPath === dashboardRoot) return currentPath === itemPath;
+  return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
+};
 
 const navItems = [
   {
@@ -62,14 +65,12 @@ const userInitial = userName.trim().charAt(0).toUpperCase() || "A";
     <nav class="dashboard-nav" aria-label="CMS navigation">
       {
         navItems.map((item) => {
-          const isActive =
-            Astro.url.pathname === item.href ||
-            (item.href !== translatePath("/") &&
-              Astro.url.pathname.startsWith(`${item.href}/`));
+          const isActive = isItemActive(item.href);
 
           return (
             <a
               href={item.href}
+              data-astro-prefetch="viewport"
               aria-current={isActive ? "page" : undefined}
               class:list={[
                 "dashboard-nav__link",
@@ -94,6 +95,37 @@ const userInitial = userName.trim().charAt(0).toUpperCase() || "A";
         <p>{userName}</p>
         <span>{userEmail}</span>
       </div>
+      <SignOutButton
+        label={lang === 'es' ? 'Cerrar sesión' : 'Sign out'}
+        class="dashboard-profile__signout"
+        iconOnly
+      />
     </div>
   </div>
 </aside>
+
+<script>
+  const setupSidebarNavigation = () => {
+    const links = document.querySelectorAll<HTMLAnchorElement>('.dashboard-nav__link');
+
+    links.forEach((link) => {
+      // The router replaces the sidebar on each navigation, so bind only new links.
+      if (link.dataset.navReady === 'true') return;
+      link.dataset.navReady = 'true';
+
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        links.forEach((item) => {
+          item.classList.remove('dashboard-nav__link--active');
+          item.removeAttribute('aria-current');
+        });
+        link.classList.add('dashboard-nav__link--active');
+        link.setAttribute('aria-current', 'page');
+      });
+    });
+  };
+
+  setupSidebarNavigation();
+  document.addEventListener('astro:page-load', setupSidebarNavigation);
+</script>

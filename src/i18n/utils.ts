@@ -1,16 +1,14 @@
 import { ui, defaultLang, showDefaultLang, routes } from './ui';
-
 export type Lang = keyof typeof ui;
 type TranslationKey = keyof (typeof ui)[typeof defaultLang];
-
-/** Detecta el idioma desde la URL */
+/** Detects the active language from the URL */
 export function getLangFromUrl(url: URL): Lang {
   const [, lang] = url.pathname.split('/');
   if (lang in ui) return lang as Lang;
   return defaultLang;
 }
 
-/** Devuelve la función t() para obtener traducciones */
+/** Returns the t() helper for localized strings */
 export function useTranslations(lang: string) {
   const fallback = ui[defaultLang] as Record<TranslationKey, string>;
   const current =
@@ -21,7 +19,7 @@ export function useTranslations(lang: string) {
   };
 }
 
-/** Genera paths con o sin prefijo del idioma por defecto */
+/** Builds paths with or without the default language prefix */
 export function useTranslatedPath(lang: Lang) {
   return function translatePath(path: string, l: string = lang): string {
     const pathName = path.replaceAll('/', '');
@@ -40,7 +38,7 @@ export function useTranslatedPath(lang: Lang) {
   };
 }
 
-/** Obtiene la clave de ruta canónica desde la URL actual */
+/** Extracts the canonical route key from the current URL */
 export function getRouteFromUrl(url: URL): string | undefined {
   const pathname = new URL(url).pathname;
   const parts = pathname.split('/');
@@ -60,7 +58,7 @@ export function getRouteFromUrl(url: URL): string | undefined {
   return reversedKey ?? path;
 }
 
-/** Devuelve hreflang alternates para SEO */
+/** Returns hreflang alternates for SEO */
 export function getAlternateLinks(url: URL, siteUrl: string) {
   const langs = Object.keys(ui) as Lang[];
   const route = getRouteFromUrl(url);

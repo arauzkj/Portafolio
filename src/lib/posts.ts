@@ -2,32 +2,6 @@ import { and, desc, eq, type SQL } from 'drizzle-orm';
 import { db } from '@db/index';
 import { postTags, posts, tags } from '@db/schema';
 
-export type BlogPost = {
-  id: number;
-  slug: string;
-  locale: 'es' | 'en';
-  title: string;
-  description: string;
-  content: string;
-  coverImage: string | null;
-  tags: string[];
-  published: boolean;
-  publishedAt: Date | null;
-  createdAt: Date | null;
-  updatedAt: Date | null;
-};
-
-type PostInput = {
-  title: string;
-  description: string;
-  content: string;
-  slug: string;
-  coverImage?: string | null;
-  tags: string[];
-  locale: 'es' | 'en';
-  published: boolean;
-};
-
 const normalizeSlug = (value: string) =>
   value
     .normalize('NFD')
@@ -87,6 +61,16 @@ export async function getPublishedPosts(locale?: 'es' | 'en'): Promise<BlogPost[
 
 export async function getPublishedPost(slug: string, locale: 'es' | 'en') {
   return getPost(and(eq(posts.slug, slug), eq(posts.locale, locale), eq(posts.published, true)));
+}
+
+// Finds the published counterpart of a translated post for accurate hreflang tags.
+export async function getPublishedTranslationSlug(translationGroupId: string, locale: 'es' | 'en') {
+  const [row] = await db
+    .select({ slug: posts.slug })
+    .from(posts)
+    .where(and(eq(posts.translationGroupId, translationGroupId), eq(posts.locale, locale), eq(posts.published, true)))
+    .limit(1);
+  return row?.slug ?? null;
 }
 
 export async function getPostsByAuthor(authorId: number) {

@@ -106,7 +106,7 @@ Consult these guides before working on related tasks:
 ```
 
 ## Project Architecture
--
+- All types and props will saved in ` types/types.d.ts`
 
 ### Back End API
 
