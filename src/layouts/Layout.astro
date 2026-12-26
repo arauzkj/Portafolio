@@ -1,20 +1,37 @@
 ---
-import SEO from "../components/SEO.astro";
+import SEO, { type AlternateLink } from "../components/SEO.astro";
 import GradientBackground from "@components/shared/GradientBackground.astro";
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
 import "../styles/global.css";
+
 interface Props {
   title: string;
   description: string;
   image?: string;
   type?: "website" | "article";
   publishedDate?: string;
+  updatedDate?: string;
+  alternateLinks?: AlternateLink[];
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
   instantTransitions?: boolean;
 }
 
-const { title, description, image, type, publishedDate, instantTransitions = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  type,
+  publishedDate,
+  updatedDate,
+  alternateLinks,
+  noindex = false,
+  jsonLd,
+  instantTransitions = false,
+} = Astro.props;
 
-import { getLangFromUrl } from '@i18n/utils';
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 ---
 
@@ -23,20 +40,25 @@ const lang = getLangFromUrl(Astro.url);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#0a192f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@500;700&display=swap"
       rel="stylesheet"
     />
-	<SEO
+    <SEO
       title={title}
       description={description}
       image={image}
       type={type}
       publishedDate={publishedDate}
+      updatedDate={updatedDate}
+      alternateLinks={alternateLinks}
+      noindex={noindex}
+      jsonLd={jsonLd}
     />
     <meta name="generator" content={Astro.generator} />
   <script>
@@ -102,8 +124,9 @@ const lang = getLangFromUrl(Astro.url);
   </script>
   </head>
   <body class="relative min-h-screen overflow-x-hidden bg-background text-foreground font-sans">
+    <a href="#main-content" class="skip-link">{t('a11y.skipToContent')}</a>
     <GradientBackground />
-    <div class="relative z-10">
+    <div id="main-content" class="relative z-10">
       <slot />
     </div>
   </body>

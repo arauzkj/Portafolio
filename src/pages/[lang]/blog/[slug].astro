@@ -2,7 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BlogPost from '@layouts/BlogPostLayout.astro';
 import DatabasePostContent from '@components/blog/DatabasePostContent.astro';
-import { getPublishedPost } from '@lib/posts';
+import { getPublishedPost, getPublishedTranslationSlug } from '@lib/posts';
+import type { AlternateLink } from '@components/SEO.astro';
 
 export const prerender = false;
 
@@ -31,8 +32,25 @@ const postData = {
   updatedAt:   markdownPost ? markdownPost.data.updatedAt ?? null : databasePost!.updatedAt,
   content:     markdownPost ? markdownPost.body ?? '' : databasePost!.content,
 };
+
+// Only emit hreflang alternates for locales with an actual translated post.
+const siteBase = Astro.site ? new URL(Astro.site).origin : Astro.url.origin;
+const alternateLinks: AlternateLink[] = [
+  { lang, href: new URL(`/${lang}/blog/${postData.slug}`, siteBase).href },
+];
+const otherLang = lang === 'en' ? 'es' : 'en';
+const otherSlug = markdownPost?.data.translationSlug
+  ?? (databasePost?.translationGroupId
+    ? await getPublishedTranslationSlug(databasePost.translationGroupId, otherLang)
+    : null);
+if (otherSlug) {
+  alternateLinks.push({
+    lang: otherLang,
+    href: new URL(`/${otherLang}/blog/${otherSlug}`, siteBase).href,
+  });
+}
 ---
 
-<BlogPost post={postData}>
+<BlogPost post={postData} alternateLinks={alternateLinks}>
   {Content ? <Content /> : <DatabasePostContent content={databasePost!.content} />}
 </BlogPost>

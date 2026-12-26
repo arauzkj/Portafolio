@@ -17,6 +17,7 @@ const translatePath = useTranslatedPath(lang);
   id="login-form"
   class="space-y-6"
   data-callback={translatePath("/dashboard")}
+  data-error={t('login.error')}
 >
   <Input
     id="email"
@@ -53,8 +54,9 @@ const translatePath = useTranslatedPath(lang);
   </div>
 
   <div class="terminal-line" style="--line-delay: 650ms;">
-    <Button text="Iniciar sesión" loadingText="Iniciando..." />
+    <Button text={t('login.submit')} loadingText={t('login.submitting')} />
   </div>
+  <p id="login-error" role="alert" aria-live="polite" class="hidden text-sm text-red-400"></p>
 </form>
 
 <script>
@@ -80,6 +82,11 @@ const translatePath = useTranslatedPath(lang);
       })
     } catch (error) {
       console.error("Error during sign-in:", error);
+      const errorBox = document.getElementById("login-error");
+      if (errorBox) {
+        errorBox.textContent = loginForm.dataset.error ?? "";
+        errorBox.classList.remove("hidden");
+      }
     }
   });
 
@@ -95,21 +102,21 @@ const translatePath = useTranslatedPath(lang);
     helloThereLink.addEventListener("click", (event) => {
       event.preventDefault();
 
-      // Mostrar video con animación de entrada
+      // Show the video with its entrance animation
       helloThereVideo.classList.add("visible");
       helloThereVideo.classList.remove("hidden-out");
 
-      // Reproducir video y audio sincronizados
+      // Play video and audio in sync
       helloThereVideo.currentTime = 0;
       helloThereAudio.currentTime = 0;
       void helloThereVideo.play();
 
-      // Reproducir audio después de 2 segundos
+      // Start the audio shortly after the video
       setTimeout(() => {
         void helloThereAudio.play();
       }, 1600);
 
-      // Ocultar video cuando el audio termine
+      // Hide the video when the audio finishes
       const handleAudioEnd = () => {
         helloThereVideo.classList.remove("visible");
         helloThereVideo.classList.add("hidden-out");

@@ -7,7 +7,7 @@ const lang = getLangFromUrl(Astro.url);
 const user = Astro.locals.user!;
 ---
 
-<DashboardLayout title="Dashboard" description="Panel principal">
+<DashboardLayout>
   <section class="dashboard-page" style="max-width: 54rem;">
     <p class="dashboard-eyebrow">CMS / Settings</p>
     <h1 class="dashboard-title">{lang === 'es' ? 'Configuración' : 'Settings'}</h1>

@@ -18,9 +18,23 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const t = useTranslations(lang as any);
 export const prerender = true;
+
+const siteBase = Astro.site ? new URL(Astro.site).origin : Astro.url.origin;
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Kevin Arauz',
+  url: `${siteBase}/${lang}/`,
+  inLanguage: lang,
+  publisher: {
+    '@type': 'Person',
+    name: 'Kevin Arauz',
+    url: siteBase,
+  },
+};
 ---
 
-<Layout title={t('site.title')} description={t('site.description')}>
+<Layout title={t('site.title')} description={t('site.metaDescription')} jsonLd={websiteJsonLd}>
   <Header />
   <SocialSideBar />
 

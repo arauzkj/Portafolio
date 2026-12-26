@@ -89,6 +89,16 @@ export async function getPublishedPost(slug: string, locale: 'es' | 'en') {
   return getPost(and(eq(posts.slug, slug), eq(posts.locale, locale), eq(posts.published, true)));
 }
 
+// Finds the published counterpart of a translated post for accurate hreflang tags.
+export async function getPublishedTranslationSlug(translationGroupId: string, locale: 'es' | 'en') {
+  const [row] = await db
+    .select({ slug: posts.slug })
+    .from(posts)
+    .where(and(eq(posts.translationGroupId, translationGroupId), eq(posts.locale, locale), eq(posts.published, true)))
+    .limit(1);
+  return row?.slug ?? null;
+}
+
 export async function getPostsByAuthor(authorId: number) {
   const rows = await db.select().from(posts).where(eq(posts.authorId, authorId)).orderBy(desc(posts.updatedAt));
   return Promise.all(rows.map(attachTags));
